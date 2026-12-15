@@ -1,0 +1,81 @@
+{
+  "title": "A second folding table arrives",
+  "note": "Raise folding table stock to two. Adding one display stand would now restore Library and School without displacing Club, a net gain of two orders.",
+  "input": {
+    "stock": [
+      {
+        "item": "Folding table",
+        "onHand": 2
+      },
+      {
+        "item": "Display stand",
+        "onHand": 0
+      },
+      {
+        "item": "Crate",
+        "onHand": 2
+      }
+    ],
+    "lines": [
+      {
+        "order": "Library",
+        "item": "Folding table",
+        "quantity": 1,
+        "pickup": 1,
+        "back": 2
+      },
+      {
+        "order": "Library",
+        "item": "Display stand",
+        "quantity": 1,
+        "pickup": 1,
+        "back": 2
+      },
+      {
+        "order": "Club",
+        "item": "Folding table",
+        "quantity": 1,
+        "pickup": 1,
+        "back": 2
+      },
+      {
+        "order": "School",
+        "item": "Display stand",
+        "quantity": 1,
+        "pickup": 2,
+        "back": 4
+      },
+      {
+        "order": "School",
+        "item": "Crate",
+        "quantity": 2,
+        "pickup": 2,
+        "back": 4
+      }
+    ]
+  },
+  "table": "replacements",
+  "expected": [
+    {
+      "item": "Display stand",
+      "added": 1,
+      "gained": 2,
+      "lost": 0,
+      "net": 2
+    },
+    {
+      "item": "Folding table",
+      "added": 1,
+      "gained": 0,
+      "lost": 0,
+      "net": 0
+    },
+    {
+      "item": "Crate",
+      "added": 1,
+      "gained": 0,
+      "lost": 0,
+      "net": 0
+    }
+  ]
+}

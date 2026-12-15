@@ -1,0 +1,19 @@
+{
+  "name": "crate-promise",
+  "version": "0.2.0",
+  "description": "Identify which upcoming tool-library group orders a missing component will disrupt and which single restock would restore the most complete orders.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "crate-promise": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

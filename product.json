@@ -1,0 +1,33 @@
+{
+  "name": "Crate Promise",
+  "slug": "crate-promise",
+  "job": "Identify which upcoming tool-library group orders a missing component will disrupt and which single restock would restore the most complete orders.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "A tool-library coordinator finds one item missing before a busy weekend. Two groups need the same crate on consecutive days. Replacing a single missing component can restore both orders if the first group returns it in time for the second pickup.",
+  "tables": {
+    "stock": "Use a unique item code and onHand, the usable whole units available before the first pickup, including zero for missing stock.",
+    "lines": "Use one row per order and item pair. Enter an order code, item linked to stock, quantity in positive units, pickup day and back day as whole day numbers. All lines in an order share dates. Stock returns before pickups on back day, which must follow pickup."
+  },
+  "method": "Replay orders by pickup day then first appearance, crediting returns first. Reserve all lines only when every item fits. Repeat with one extra starting unit of each item. Rank replacements by net complete orders gained and report both gains and losses. Limit to 100 items and 500 orders.",
+  "handoff": "Consult orders for current shortages, replacements for ranked options and changes for individual orders affected. Check the first promised return and move its back day later to test delays.",
+  "limits": "An earlier restored order can displace a later one. The plan assumes equivalent units and punctual returns. It cannot infer damaged or unsuitable equipment.",
+  "checks": "An unavailable item blocks the entire order without consuming other stock. One extra unit can serve two nonoverlapping loans, but only one of two concurrent loans.",
+  "pilot": "Replay a recent shortage and compare complete orders recovered per replacement with the coordinator’s original response.",
+  "review": {
+    "change": "Added the orders and quantities behind each item’s first peak, including orders the current stock cannot fill.",
+    "guide": "Filter peakOrders by item and compare quantity with peak in jointStock. The suppliedNow flag separates current commitments from declined orders.",
+    "test": "At a day-two peak of four stands, the open orders contribute one, two and one. A stand returned that morning contributes nothing.",
+    "limit": "The first peak is one point in time. Later days with equally high demand may involve different orders."
+  },
+  "upgrade": {
+    "table": "jointStock",
+    "title": "Size stock for every order",
+    "guide": "Read extraForAllOrders across all items together. The first short day tells you when each addition is needed, and firstPeakDay marks the first highest simultaneous demand.",
+    "example": "One extra folding table and one display stand cover all three orders. Delaying the Library return until day 3 raises peak display stand demand to two.",
+    "change": "Added a joint inventory requirement calculated from all requested pickups and returns, including currently declined orders.",
+    "limit": "The calculation assumes full returns before same-day pickups and does not rank purchases under a spending limit."
+  },
+  "tip": "Check displaced orders as well as recoveries. One extra item can let an earlier order use stock that was available to a later group."
+}
